@@ -12,14 +12,18 @@ const emit = defineEmits<{
 }>()
 </script>
 <template>
-    <div
-        :style="{ display: 'flex', flexDirection: 'column', gap: '5px', padding: '4px', backgroundColor: index % 2 === 0 ? 'grey' : 'lightgrey', color: index % 2 != 0 ? 'grey' : 'lightgrey', width: '20%' }">
-        <div>Rocket Name: {{ rocket.full_name }}</div>
-        <Image :src="rocket?.image_url" :alt="rocket.full_name" />
-        <div>Description: {{ rocket.description || 'Description not yet available' }}</div>
+  <div
+    :style="{ display: 'flex', flexDirection: 'column', gap: '5px', padding: '4px', backgroundColor: index % 2 === 0 ? 'grey' : 'lightgrey', color: index % 2 != 0 ? 'grey' : 'lightgrey', width: '20%' }"
+  >
+    <div>Rocket Name: {{ rocket.full_name }}</div>
+    <Image
+      :src="rocket?.image_url"
+      :alt="rocket.full_name"
+    />
+    <div>Description: {{ rocket.description || 'Description not yet available' }}</div>
 
-        <button @click="emit('select', rocket.id)">
-            View Details
-        </button>
-    </div>
+    <button @click="emit('select', rocket.id)">
+      View Details
+    </button>
+  </div>
 </template>

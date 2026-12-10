@@ -15,9 +15,15 @@ watch(() => props.src, () => {
 </script>
 
 <template>
-    <img v-if="src && !failed" :src="src" :alt="alt || 'Rocket image'" width="200" @error="failed = true">
+  <img
+    v-if="src && !failed"
+    :src="src"
+    :alt="alt || 'Rocket image'"
+    width="200"
+    @error="failed = true"
+  >
 
-    <div v-else>
-        No image available
-    </div>
+  <div v-else>
+    No image available
+  </div>
 </template>

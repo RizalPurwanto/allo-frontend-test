@@ -44,14 +44,31 @@ const filteredRockets = computed(() => {
   </div>
 
   <div v-else>
-    <v-text-field v-model="search" label="Search rockets" placeholder="Enter rocket name"
-      prepend-inner-icon="mdi-magnify" variant="outlined" density="comfortable" clearable hide-details class="mb-4" />
+    <v-text-field
+      v-model="search"
+      label="Search rockets"
+      placeholder="Enter rocket name"
+      prepend-inner-icon="mdi-magnify"
+      variant="outlined"
+      density="comfortable"
+      clearable
+      hide-details
+      class="mb-4"
+    />
 
-    <v-btn class="mb-4" color="primary" prepend-icon="mdi-plus" @click="showModal = true">
+    <v-btn
+      class="mb-4"
+      color="primary"
+      prepend-icon="mdi-plus"
+      @click="showModal = true"
+    >
       Add Rocket
     </v-btn>
 
-    <v-dialog v-model="showModal" max-width="600">
+    <v-dialog
+      v-model="showModal"
+      max-width="600"
+    >
       <v-card>
         <v-card-title>Add New Rocket</v-card-title>
 
@@ -69,8 +86,13 @@ const filteredRockets = computed(() => {
     </v-dialog>
 
     <div :style="{ display: 'flex', gap: '5px', flexWrap: 'wrap' }">
-      <RocketCard v-for="(rocket, index) in filteredRockets" :key="rocket.id" :rocket="rocket" :index="index"
-        @select="handleSelect" />
+      <RocketCard
+        v-for="(rocket, index) in filteredRockets"
+        :key="rocket.id"
+        :rocket="rocket"
+        :index="index"
+        @select="handleSelect"
+      />
     </div>
   </div>
 </template>

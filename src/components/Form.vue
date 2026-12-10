@@ -57,22 +57,59 @@ function handleSubmit() {
 </script>
 
 <template>
-    <form @submit.prevent="handleSubmit">
-        <v-text-field v-model="form.name" label="Rocket Name" variant="outlined" required />
+  <form @submit.prevent="handleSubmit">
+    <v-text-field
+      v-model="form.name"
+      label="Rocket Name"
+      variant="outlined"
+      required
+    />
 
-        <v-textarea v-model="form.description" label="Description" variant="outlined" rows="3" />
+    <v-textarea
+      v-model="form.description"
+      label="Description"
+      variant="outlined"
+      rows="3"
+    />
 
-        <v-text-field v-model="form.imageUrl" label="Image URL" variant="outlined" type="url" />
+    <v-text-field
+      v-model="form.imageUrl"
+      label="Image URL"
+      variant="outlined"
+      type="url"
+    />
 
-        <v-text-field v-model="form.country" label="Country Code" placeholder="e.g. USA, IDN, GBR" variant="outlined" />
+    <v-text-field
+      v-model="form.country"
+      label="Country Code"
+      placeholder="e.g. USA, IDN, GBR"
+      variant="outlined"
+    />
 
-        <v-text-field v-model="form.launchCost" label="Cost per Launch" variant="outlined" type="number" min="0"
-            step="any" />
+    <v-text-field
+      v-model="form.launchCost"
+      label="Cost per Launch"
+      variant="outlined"
+      type="number"
+      min="0"
+      step="any"
+    />
 
-        <v-text-field v-model="form.maidenFlight" label="First Flight" variant="outlined" type="date" />
+    <v-text-field
+      v-model="form.maidenFlight"
+      label="First Flight"
+      variant="outlined"
+      type="date"
+    />
 
-        <v-btn type="submit" color="primary" prepend-icon="mdi-plus" block :disabled="!form.name.trim()">
-            Add Rocket
-        </v-btn>
-    </form>
+    <v-btn
+      type="submit"
+      color="primary"
+      prepend-icon="mdi-plus"
+      block
+      :disabled="!form.name.trim()"
+    >
+      Add Rocket
+    </v-btn>
+  </form>
 </template>
