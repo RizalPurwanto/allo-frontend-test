@@ -44,7 +44,7 @@ onMounted(() => {
             <div>Description: {{ rocketDetail?.description || 'Description not yet available' }}</div>
         </div>
     </div>
-    <router-link to="/rockets">
+    <router-link to="/">
         Go To Rockets List
     </router-link>
 </template>
