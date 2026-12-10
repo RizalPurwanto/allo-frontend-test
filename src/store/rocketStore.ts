@@ -16,7 +16,9 @@ export const loading = ref(false);
 export const error = ref<string | null>(null);
 export const initialized = ref(false);
 
-
+export function addRocket(rocket: Rocket) {
+    localRockets.value.push(rocket)
+}
 
 export async function fetchRockets() {
     if (loading.value) return;

@@ -1,48 +1,71 @@
 <script lang="ts" setup>
-import { error, loading, rocketDetail, initialized, fetchRocketDetail } from '@/store/rocketStore';
+import { error, loading, rocketDetail, fetchRocketDetail, rockets } from '@/store/rocketStore';
 import { formatCountry, formatNumber } from '@/utils/formatters';
-import { onMounted } from 'vue';
+import { computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 
 
 const route = useRoute();
 
+const rocketId = computed(() => Number(route.params.id));
+
+
+
+const existingRocket = computed(() => {
+    return rockets.value.find(rocket => rocket.id === rocketId.value);
+});
+
+
 onMounted(() => {
-    if (!initialized.value) {
-        fetchRocketDetail(Number(route.params.id))
+    if (!existingRocket.value) {
+        fetchRocketDetail(rocketId.value);
     }
 });
+
+const displayedRocket = computed(() => {
+    return existingRocket.value ??
+        (rocketDetail.value?.id === rocketId.value
+            ? rocketDetail.value
+            : null);
+});
+
 
 
 
 
 </script>
 <template>
-    <div v-if="loading">
-        Loading detail.... <v-progress-circular />
+    <div v-if="loading && !displayedRocket">
+        Loading detail...
+        <v-progress-circular indeterminate />
     </div>
 
-    <div v-else-if="error">
+    <div v-else-if="error && !displayedRocket">
         <p>{{ error }}</p>
-        <button @click="fetchRocketDetail(Number(route))">
+
+        <button @click="fetchRocketDetail(rocketId)">
             Refetch
         </button>
     </div>
 
-    <div v-else>
+    <div v-else-if="displayedRocket">
         <div
             :style="{ display: 'flex', flexDirection: 'column', gap: '5px', padding: '4px', alignItems: 'center', backgroundColor: 'lightgrey', color: 'grey', width: '100%' }">
-            <div>Rocket Name: {{ rocketDetail?.full_name }}</div>
-            <Image :src="rocketDetail?.image_url" :alt="rocketDetail?.full_name" />
-            <div>Country: {{ formatCountry(rocketDetail?.manufacturer?.country_code) || 'N/A' }}</div>
-            <div>First Flight: {{ rocketDetail?.maiden_flight || 'No Data Available' }}</div>
+            <div>Rocket Name: {{ displayedRocket?.full_name }}</div>
+            <Image :src="displayedRocket?.image_url" :alt="displayedRocket?.full_name" />
+            <div>Country: {{ formatCountry(displayedRocket?.manufacturer?.country_code) || 'N/A' }}</div>
+            <div>First Flight: {{ displayedRocket?.maiden_flight || 'No Data Available' }}</div>
             <div>
-                Cost Per Launch: {{ (rocketDetail?.launch_cost) ? `${formatNumber(Number(rocketDetail?.launch_cost))}` :
-                    'Not Specified'
+                Cost Per Launch: {{ (displayedRocket?.launch_cost) ?
+                    `${formatNumber(Number(displayedRocket?.launch_cost))}` :
+                'Not Specified'
                 }}
             </div>
-            <div>Description: {{ rocketDetail?.description || 'Description not yet available' }}</div>
+            <div>Description: {{ displayedRocket?.description || 'Description not yet available' }}</div>
         </div>
+    </div>
+    <div v-else>
+        Rocket not found.
     </div>
     <router-link to="/">
         Go To Rockets List

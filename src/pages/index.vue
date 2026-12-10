@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { error, fetchRockets, loading, rockets } from '@/store/rocketStore';
+import { addRocket, error, fetchRockets, loading, rockets } from '@/store/rocketStore';
+import type { Rocket } from '@/types/rocket';
 import { computed } from 'vue';
 import { onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
@@ -14,7 +15,11 @@ onMounted(() => {
   fetchRockets();
 })
 
-const showModal = ref(false)
+const showModal = ref(false);
+function handleAddRocket(rocket: Rocket) {
+  addRocket(rocket)
+  showModal.value = false
+}
 
 const search = ref<string | null>('');
 const filteredRockets = computed(() => {
@@ -51,7 +56,7 @@ const filteredRockets = computed(() => {
         <v-card-title>Add New Rocket</v-card-title>
 
         <v-card-text>
-          <!-- Put your RocketForm here -->
+          <Form @submit="handleAddRocket" />
         </v-card-text>
 
         <v-card-actions>
