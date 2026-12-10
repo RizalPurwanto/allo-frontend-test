@@ -1,4 +1,4 @@
-import type { Rocket, RocketDetail } from "@/types/rocket-";
+import type { Rocket, RocketDetail } from "@/types/rocket";
 import { computed, ref } from "vue";
 
 const API_URL = "https://lldev.thespacedevs.com/2.2.0/config/launcher"

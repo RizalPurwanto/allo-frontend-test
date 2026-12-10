@@ -9,7 +9,7 @@ import { onMounted } from 'vue';
 </script>
 <template>
   <div v-if="loading">
-      Loading rockets.....
+      Loading rockets.... <v-progress-circular></v-progress-circular>
     </div>
 
     <div v-else-if="error">
@@ -20,7 +20,10 @@ import { onMounted } from 'vue';
     </div>
 
     <div v-else>
-  {{ rockets }}
+      <div :style="{ display: 'flex', gap: '5px', flexWrap: 'wrap' }">
+        <RocketCard v-for="(rocket, index) in rockets" :key="rocket.id" :rocket="rocket" :index="index"
+           />
+      </div>
  </div>
 </template>
 
