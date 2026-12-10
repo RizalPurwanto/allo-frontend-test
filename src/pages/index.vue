@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { addRocket, error, fetchRockets, loading, rockets } from '@/store/rocketStore';
+import { addRocket, error, fetchRockets, initialized, loading, rockets } from '@/store/rocketStore';
 import type { Rocket } from '@/types/rocket';
 import { computed } from 'vue';
 import { onMounted, ref } from 'vue';
@@ -12,7 +12,9 @@ function handleSelect(id: number) {
 }
 
 onMounted(() => {
-  fetchRockets();
+  if (!initialized.value) {
+    fetchRockets();
+  }
 })
 
 const showModal = ref(false);

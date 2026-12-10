@@ -46,7 +46,6 @@ export async function fetchRocketDetail(id: number) {
     if (loading.value) return;
     loading.value = true;
     error.value = null;
-    console.log("URL =====>", API_URL + `/${id}`)
     try {
         const response = await fetch(API_URL + `/${id}`);
 
@@ -55,7 +54,6 @@ export async function fetchRocketDetail(id: number) {
         };
 
         const data = await response.json();
-        console.log("RESULT DETAIL ===> ", data)
         rocketDetail.value = data;
         initialized.value = true;
     } catch (err) {

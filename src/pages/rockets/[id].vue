@@ -52,7 +52,7 @@ const displayedRocket = computed(() => {
     <div
       :style="{ display: 'flex', flexDirection: 'column', gap: '5px', padding: '4px', alignItems: 'center', backgroundColor: 'lightgrey', color: 'grey', width: '100%' }"
     >
-      <div>Rocket Name: {{ displayedRocket?.full_name }}</div>
+      <div>Rocket Name: {{ displayedRocket?.full_name || 'Unknown Rocket' }}</div>
       <Image
         :src="displayedRocket?.image_url"
         :alt="displayedRocket?.full_name"

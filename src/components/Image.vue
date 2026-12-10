@@ -20,6 +20,7 @@ watch(() => props.src, () => {
     :src="src"
     :alt="alt || 'Rocket image'"
     width="200"
+    style="max-width: 100%; height: auto;"
     @error="failed = true"
   >
 
