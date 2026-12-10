@@ -18,3 +18,27 @@ export function formatDate(
         timeZone: 'UTC'
     })
 };
+
+const countryNames: Record<string, string> = {
+    USA: 'United States',
+    GBR: 'United Kingdom',
+    IDN: 'Indonesia',
+    RUS: 'Russia',
+    CHN: 'China',
+    JPN: 'Japan',
+    IND: 'India',
+    FRA: 'France',
+    DEU: 'Germany',
+    NZL: 'New Zealand',
+    KOR: 'South Korea',
+    CAN: 'Canada',
+    AUS: 'Australia',
+}
+
+export function formatCountry(code?: string | null): string {
+    if (!code?.trim()) return 'N/A'
+
+    const normalized = code.trim().toUpperCase()
+
+    return countryNames[normalized] ?? normalized
+}

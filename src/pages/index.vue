@@ -1,29 +1,48 @@
-
 <script lang="ts" setup>
 import { error, fetchRockets, loading, rockets } from '@/store/rocketStore';
-import { onMounted } from 'vue';
+import { computed } from 'vue';
+import { onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
 
-  onMounted(() => {
-    fetchRockets();
-  })
+const router = useRouter();
+
+function handleSelect(id: number) {
+  router.push(`/rockets/${id}`);
+}
+
+
+onMounted(() => {
+  fetchRockets();
+})
+
+const search = ref<string | null>('');
+const filteredRockets = computed(() => {
+  const keyword = (search.value ?? '').trim().toLowerCase()
+
+  return rockets.value.filter(rocket =>
+    (rocket.full_name ?? '').toLowerCase().includes(keyword)
+  )
+});
+
 </script>
 <template>
   <div v-if="loading">
-      Loading rockets.... <v-progress-circular></v-progress-circular>
-    </div>
+    Loading rockets.... <v-progress-circular />
+  </div>
 
-    <div v-else-if="error">
-      <p>{{ error }}</p>
-      <button @click="fetchRockets">
-        Refetch
-      </button>
-    </div>
+  <div v-else-if="error">
+    <p>{{ error }}</p>
+    <button @click="fetchRockets">
+      Refetch
+    </button>
+  </div>
 
-    <div v-else>
-      <div :style="{ display: 'flex', gap: '5px', flexWrap: 'wrap' }">
-        <RocketCard v-for="(rocket, index) in rockets" :key="rocket.id" :rocket="rocket" :index="index"
-           />
-      </div>
- </div>
+  <div v-else>
+    <v-text-field v-model="search" label="Search rockets" placeholder="Enter rocket name"
+      prepend-inner-icon="mdi-magnify" variant="outlined" density="comfortable" clearable hide-details class="mb-4" />
+    <div :style="{ display: 'flex', gap: '5px', flexWrap: 'wrap' }">
+      <RocketCard v-for="(rocket, index) in filteredRockets" :key="rocket.id" :rocket="rocket" :index="index"
+        @select="handleSelect" />
+    </div>
+  </div>
 </template>
-

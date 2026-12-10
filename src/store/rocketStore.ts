@@ -5,7 +5,7 @@ const API_URL = "https://lldev.thespacedevs.com/2.2.0/config/launcher"
 
 const apiRockets = ref<Rocket[]>([]);
 const localRockets = ref<Rocket[]>([]);
-const rocketDetail = ref<RocketDetail | null>(null);
+export const rocketDetail = ref<RocketDetail | null>(null);
 
 export const rockets = computed(() => [
     ...apiRockets.value,
@@ -15,6 +15,7 @@ export const rockets = computed(() => [
 export const loading = ref(false);
 export const error = ref<string | null>(null);
 export const initialized = ref(false);
+
 
 
 export async function fetchRockets() {
@@ -37,6 +38,27 @@ export async function fetchRockets() {
     } finally {
         loading.value = false;
     }
+};
 
+export async function fetchRocketDetail(id: number) {
+    if (loading.value) return;
+    loading.value = true;
+    error.value = null;
+    console.log("URL =====>", API_URL + `/${id}`)
+    try {
+        const response = await fetch(API_URL + `/${id}`);
 
+        if (!response.ok) {
+            throw new Error(`Request Failed: ${response.status}`);
+        };
+
+        const data = await response.json();
+        console.log("RESULT DETAIL ===> ", data)
+        rocketDetail.value = data;
+        initialized.value = true;
+    } catch (err) {
+        error.value = err instanceof Error ? err.message : "Something's Wrong"
+    } finally {
+        loading.value = false;
+    }
 };
